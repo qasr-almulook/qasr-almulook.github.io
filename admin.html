@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>إدارة قصر الملوك</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+/* محل أحذية ملكي: شريط علوي بتاج، بلاطات أقسام كبيرة، شبكة منتجات بصور مربعة وسعر فوق الصورة */
+:root{--bg:#0e0e0e;--card:#1b1b1b;--ink:#f6f3e8;--muted:#b9b296;--line:#33312a;--brand:#ffc400;--on-brand:#111;--gold:#ffc400;--hero:#ffc400;--on-hero:#111;color-scheme:dark;
+--display:'Reem Kufi',serif;--body:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+.wrap{max-width:900px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.35;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:8px 18px;text-decoration:none;color:var(--ink);display:inline-block;text-align:center}
+.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--brand)}a.btn{color:var(--ink)}a.primary{color:var(--on-brand)}
+.bar{background:#000;color:var(--ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:6;border-bottom:2px solid var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:10}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.bar svg{width:34px;height:26px;flex:none}
+.bar b{font:700 24px var(--display);color:var(--gold)}
+.bar a.btn{margin-inline-start:auto;background:var(--gold);border-color:var(--gold);color:#111;font-weight:700;padding:6px 14px}
+.hero{background:var(--hero);color:var(--on-hero);padding-block:34px 44px;background-image:repeating-linear-gradient(135deg,#0000000f 0 14px,transparent 14px 28px)}
+.hero h1{font-size:clamp(28px,7vw,46px);max-width:16ch}
+.hero h1 span{background:#111;color:#ffc400;padding:0 10px;border-radius:6px}
+.hero p{margin:10px 0 0;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-block:-22px 6px;position:relative}
+.tiles button{padding:14px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:700 16px var(--display);box-shadow:0 6px 18px #0008}
+.tiles [aria-pressed="true"]{background:var(--brand);border-color:var(--gold);color:var(--on-brand)}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-block:16px}
+.search input,.search select,form input,form select{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.search input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1;background:var(--bg);display:grid;place-items:center;color:var(--gold);font:700 15px var(--display)}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tag{position:absolute;inset:auto auto 8px 8px;background:#000;color:#ffc400;padding:2px 10px;border-radius:6px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.card .in{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card h3{font:700 16px var(--body)}
+.meta{font-size:13px;color:var(--muted)}
+.card .btn{margin-top:auto;padding:6px}
+.card select{margin-top:6px;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px}
+.empty{grid-column:1/-1;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center}
+footer{margin-top:40px;background:#000;color:var(--ink);padding-block:22px;font-size:15px;border-top:3px solid var(--gold)}
+footer a{color:var(--gold)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.note{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+form{display:grid;gap:8px;margin-top:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+
+
+<main class="wrap" style="max-width:560px;padding-block:20px">
+  <h1>إدارة قصر الملوك</h1><p class="note">المدراء: رامي شكيمي وهاني شكيمي</p>
+  <section class="box" id="login" style="margin-top:14px">
+    <form id="loginForm"><label>مفتاح الدخول<input id="token" type="password" required autocomplete="off"></label><button class="primary">دخول</button></form>
+    <p class="note" id="loginErr" role="alert"></p>
+  </section>
+  <section id="panel" hidden>
+    <form id="form" class="box" style="margin-top:14px">
+      <h2 id="formTitle">إضافة صنف</h2>
+      <label>القسم<select id="cat"><option value="men">رجالي</option><option value="women">نسائي</option><option value="kids">أطفال</option><option value="sport">رياضي</option><option value="sandal">صنادل وشحاطات</option></select></label>
+      <label>الاسم<input id="name" required></label>
+      <label>تفاصيل (اللون، الخامة...)<input id="info"></label>
+      <label>المقاسات المتوفرة (اتركها فاضية لكل المقاسات)<input id="sizes" placeholder="مثال: 40-45 أو 40,41,43"></label>
+      <label>السعر<input id="price" type="number" min="0" step="any" required></label>
+      <label>العملة<select id="cur"><option>ل.س</option><option>$</option></select></label>
+      <label>صورة (اختياري)<input id="photo" type="file" accept="image/*"></label>
+      <button class="primary" id="save">حفظ الحذاء</button>
+      <button type="button" id="cancel" hidden>إلغاء التعديل</button>
+    </form>
+    <div style="position:sticky;bottom:0;background:var(--bg)"><p class="note" id="status" role="status"></p><p class="note" id="err" role="alert" style="color:#d93a3a;font-weight:700"></p></div>
+    <div id="list"></div>
+    <button id="logout">تسجيل خروج</button>
+  </section>
+  <p><a href="./">رجوع للموقع</a></p>
+</main>
+<script>
+const REPO="qasr-almulook/qasr-almulook";
+const API="https://api.github.com/repos/"+REPO+"/contents/";
+const $=id=>document.getElementById(id);
+let token="",items=[],editing=null,busy=false;
+try{token=localStorage.getItem("kingsToken")||""}catch(e){}
+async function gh(path,opt){
+  const r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+  if(r.status===404&&!opt)return null;
+  if(!r.ok)throw new Error(r.status===401?"مفتاح الدخول غلط أو منتهي.":r.status===403||r.status===404?"المفتاح ما عنده صلاحية التعديل.":"ما زبط الحفظ (رمز "+r.status+"). جرّب مرة تانية.");
+  return r.json();
+}
+const enc=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function read(){const f=await gh("products.json");return f?{sha:f.sha,list:JSON.parse(dec(f.content)||"[]")}:{list:[]}}
+async function change(fn,msg){const f=await read(),list=fn(f.list);
+  await gh("products.json",{method:"PUT",body:JSON.stringify({message:msg,sha:f.sha,content:enc(JSON.stringify(list,null,1))})});items=list;draw()}
+async function shrink(file){const im=await createImageBitmap(file).catch(()=>{throw new Error("ما قدرنا نقرا الصورة. جرّب صورة JPG أو PNG، أو خود سكرين شوت إلها.")}),k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.82).split(",")[1]}
+async function removeImg(path){if(!path)return;try{const f=await gh(path);if(f)await gh(path,{method:"DELETE",body:JSON.stringify({message:"Delete image",sha:f.sha})})}catch(e){}}
+function reset(){editing=null;$("form").reset();$("formTitle").textContent="إضافة صنف";$("cancel").hidden=true}
+const CATN={men:"رجالي",women:"نسائي",kids:"أطفال",sport:"رياضي",sandal:"صنادل"};
+function draw(){
+  $("list").replaceChildren(...items.map(i=>{
+    const row=document.createElement("div");row.className="item";
+    const t=document.createElement("span");t.textContent=i.name+" ("+CATN[i.cat]+") - "+i.price+" "+(i.cur||"ل.س");
+    const btns=document.createElement("span");btns.className="row";
+    const ed=document.createElement("button");ed.textContent="تعديل";
+    ed.onclick=()=>{editing=i;$("cat").value=i.cat;$("name").value=i.name;$("info").value=i.info||"";$("price").value=i.price;$("cur").value=i.cur||"ل.س";$("sizes").value=i.sizes||"";$("photo").value="";$("formTitle").textContent="تعديل صنف";$("cancel").hidden=false;$("form").scrollIntoView()};
+    const del=document.createElement("button");del.textContent="حذف";
+    del.onclick=()=>{if(del.textContent==="حذف"){del.textContent="متأكد؟ احذف";return}
+      run(async()=>{await change(l=>l.filter(x=>x.id!==i.id),"Remove product");await removeImg(i.img);if(editing&&editing.id===i.id)reset()},"انحذف الحذاء.")};
+    btns.append(ed,del);row.append(t,btns);return row}));
+}
+async function run(job,done){if(busy)return;busy=true;$("err").textContent="";$("status").textContent="عم نحفظ…";
+  try{await job();$("status").textContent=done+" بيظهر بالموقع بعد دقيقة أو دقيقتين."}
+  catch(e){$("status").textContent="";$("err").textContent=e.message}busy=false}
+async function open_(){$("loginErr").textContent="";
+  try{items=(await read()).list;$("login").hidden=true;$("panel").hidden=false;draw();try{localStorage.setItem("kingsToken",token)}catch(e){}}
+  catch(e){$("loginErr").textContent=e.message}}
+$("loginForm").onsubmit=e=>{e.preventDefault();token=$("token").value.trim();open_()};
+$("form").onsubmit=e=>{e.preventDefault();const old=editing;run(async()=>{
+  const id=old?old.id:Date.now().toString(36),file=$("photo").files[0];
+  const p={id,cat:$("cat").value,name:$("name").value.trim(),info:$("info").value.trim(),price:Number($("price").value),cur:$("cur").value,sizes:$("sizes").value.trim(),img:old?old.img:""};
+  if(file){p.img="images/"+id+"-"+Date.now().toString(36)+".jpg";
+    await gh(p.img,{method:"PUT",body:JSON.stringify({message:"Add image",content:await shrink(file)})})}
+  await change(l=>old?l.map(x=>x.id===id?p:x):[p,...l],old?"Edit product":"Add product");
+  if(file&&old)await removeImg(old.img);reset()},"انحفظ الحذاء.")};
+$("cancel").onclick=reset;
+$("logout").onclick=()=>{try{localStorage.removeItem("kingsToken")}catch(e){}location.reload()};
+if(token)open_();
+</script>
+
+
+</body>
+</html>

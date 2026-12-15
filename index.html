@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>قصر الملوك للأحذية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+/* محل أحذية ملكي: شريط علوي بتاج، بلاطات أقسام كبيرة، شبكة منتجات بصور مربعة وسعر فوق الصورة */
+:root{--bg:#0e0e0e;--card:#1b1b1b;--ink:#f6f3e8;--muted:#b9b296;--line:#33312a;--brand:#ffc400;--on-brand:#111;--gold:#ffc400;--hero:#ffc400;--on-hero:#111;color-scheme:dark;
+--display:'Reem Kufi',serif;--body:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+.wrap{max-width:900px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.35;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:8px 18px;text-decoration:none;color:var(--ink);display:inline-block;text-align:center}
+.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--brand)}a.btn{color:var(--ink)}a.primary{color:var(--on-brand)}
+.bar{background:#000;color:var(--ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:6;border-bottom:2px solid var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:10}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.bar svg{width:34px;height:26px;flex:none}
+.bar b{font:700 24px var(--display);color:var(--gold)}
+.bar a.btn{margin-inline-start:auto;background:var(--gold);border-color:var(--gold);color:#111;font-weight:700;padding:6px 14px}
+.hero{background:var(--hero);color:var(--on-hero);padding-block:34px 44px;background-image:repeating-linear-gradient(135deg,#0000000f 0 14px,transparent 14px 28px)}
+.hero h1{font-size:clamp(28px,7vw,46px);max-width:16ch}
+.hero h1 span{background:#111;color:#ffc400;padding:0 10px;border-radius:6px}
+.hero p{margin:10px 0 0;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-block:-22px 6px;position:relative}
+.tiles button{padding:14px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:700 16px var(--display);box-shadow:0 6px 18px #0008}
+.tiles [aria-pressed="true"]{background:var(--brand);border-color:var(--gold);color:var(--on-brand)}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-block:16px}
+.search input,.search select,form input,form select{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.search input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1;background:var(--bg);display:grid;place-items:center;color:var(--gold);font:700 15px var(--display)}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tag{position:absolute;inset:auto auto 8px 8px;background:#000;color:#ffc400;padding:2px 10px;border-radius:6px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.card .in{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card h3{font:700 16px var(--body)}
+.meta{font-size:13px;color:var(--muted)}
+.card .btn{margin-top:auto;padding:6px}
+.card select{margin-top:6px;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px}
+.empty{grid-column:1/-1;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center}
+footer{margin-top:40px;background:#000;color:var(--ink);padding-block:22px;font-size:15px;border-top:3px solid var(--gold)}
+footer a{color:var(--gold)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.note{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+form{display:grid;gap:8px;margin-top:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><svg viewBox="0 0 64 40" fill="none" stroke="#e2ba5c" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 32 10 10l14 12L32 6l8 16 14-12 4 22Z"/><path d="M6 37h52"/></svg><b>قصر الملوك</b><a class="btn" id="topOrder">اطلب عبر واتساب</a></div></div>
+<header class="hero"><div class="wrap">
+  <h1>أحذية بأناقة <span>الملوك</span></h1>
+  <p>رجالي ونسائي وأطفال، بكل المقاسات.</p>
+</div></header>
+<main class="wrap">
+  <div class="tiles" id="tabs"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="ابحث عن حذاء" aria-label="بحث">
+    <select id="sort" aria-label="الترتيب"><option value="">الأحدث أولاً</option><option value="up">الأرخص أولاً</option><option value="down">الأغلى أولاً</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">
+  <div>الإدارة: رامي شكيمي وهاني شكيمي</div>
+  <div id="hours"></div>
+  <div id="map"></div>
+  <div id="contact"></div>
+  <div><a href="admin.html">دخول المدير</a></div>
+</div></footer>
+<script>
+// عدّل هون: رقم الواتساب مع رمز البلد بدون + (مثال 963XXXXXXXXX)، رابط الخريطة، أوقات الدوام
+const PHONE="963996241869";
+const MAP="https://maps.app.goo.gl/PCzZG2WBwhHhcDog9";
+const HOURS="";
+const TABS=[["","الكل"],["men","رجالي"],["women","نسائي"],["kids","أطفال"],["sport","رياضي"],["sandal","صنادل وشحاطات"]];
+const NAMES=Object.fromEntries(TABS.slice(1));
+const DEFAULT_SIZES={men:"40-45",women:"36-41",kids:"24-35",sport:"36-45",sandal:"36-45"};
+function parseSizes(t){const out=[];String(t||"").split(/[,،\s]+/).filter(Boolean).forEach(p=>{const m=p.match(/^(\d+)-(\d+)$/);if(m){for(let n=+m[1];n<=+m[2];n++)out.push(n)}else if(/^\d+$/.test(p))out.push(+p)});return [...new Set(out)].sort((a,b)=>a-b)}
+const $=id=>document.getElementById(id);
+let ITEMS=[],cat="",state="loading";
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function setWa(a,text){const t=typeof text==="function"?text:()=>text;
+  const upd=()=>{a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t())};a.target="_blank";a.rel="noopener";a._upd=upd;upd()}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+  const list=ITEMS.filter(i=>(!cat||i.cat===cat)&&[i.name,i.info,i.sizes].join(" ").toLowerCase().includes(q));
+  if(s)list.sort((x,y)=>s==="up"?x.price-y.price:y.price-x.price);
+  $("grid").replaceChildren(...list.map(i=>{
+    const c=el("article","card"),pic=el("div","pic");
+    if(i.img){const m=el("img");m.src=i.img;m.alt=i.name;m.loading="lazy";pic.append(m)}else pic.textContent=NAMES[i.cat]||"حذاء";
+    pic.append(el("span","tag",i.price+" "+(i.cur||"ل.س")));
+    const d=el("div","in");d.append(el("h3","",i.name));if(i.info)d.append(el("div","meta",i.info));
+    const sizes=parseSizes(i.sizes).length?parseSizes(i.sizes):parseSizes(DEFAULT_SIZES[i.cat]),sel=el("select");sel.setAttribute("aria-label","المقاس");
+    sizes.forEach(n=>{const o=el("option","","المقاس "+n);o.value=n;sel.append(o)});
+    const a=el("a","btn primary","اطلب");setWa(a,()=>"طلب جديد من موقع قصر الملوك\nالحذاء: "+i.name+"\nالسعر: "+i.price+" "+(i.cur||"ل.س")+"\nالمقاس: "+sel.value);
+    sel.addEventListener("change",()=>a._upd());d.append(sel,a);c.append(pic,d);return c}));
+  if(!list.length)$("grid").append(el("p","empty",state==="loading"?"عم نحمّل الأحذية…":state==="error"?"ما قدرنا نحمّل الأحذية. حدّث الصفحة.":ITEMS.length?"ما في شي بهالقسم حالياً.":"الأحذية رح تنضاف قريباً."));
+}
+function setCat(k){cat=k;[...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.dataset.k===k));render()}
+TABS.forEach(([k,n])=>{const t=el("button","",n);t.dataset.k=k;t.onclick=()=>setCat(k);$("tabs").append(t)});
+setWa($("topOrder"),"مرحباً قصر الملوك، بدي أسأل عن حذاء.");
+if(HOURS)$("hours").textContent="الدوام: "+HOURS;
+if(MAP){const a=el("a","","العنوان على خرائط Google");a.href=MAP;a.target="_blank";a.rel="noopener";$("map").append(a)}
+if(PHONE){const a=el("a","ltr","+963 996 241 869");setWa(a,"مرحباً قصر الملوك");$("contact").append("للتواصل: ",a)}
+["q","sort"].forEach(i=>$(i).addEventListener("input",render));
+setCat("");
+fetch("products.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ITEMS=d;state="ok";render()}).catch(()=>{state="error";render()});
+</script>
+</body>
+</html>
