@@ -94,7 +94,7 @@ try{token=localStorage.getItem("kingsToken")||""}catch(e){}
 async function gh(path,opt){
   const r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
   if(r.status===404&&!opt)return null;
-  if(!r.ok)throw new Error(r.status===401?"مفتاح الدخول غلط أو منتهي.":r.status===403||r.status===404?"المفتاح ما عنده صلاحية التعديل.":"ما زبط الحفظ (رمز "+r.status+"). جرّب مرة تانية.");
+  if(!r.ok)throw new Error(r.status===401?"مفتاح الدخول غلط أو منتهي.":r.status===403||r.status===404?"المفتاح ماله صلاحية التعديل.":"ما انحفظ (رمز "+r.status+"). جرّب مرة ثانية.");
   return r.json();
 }
 const enc=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
@@ -102,7 +102,7 @@ const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),
 async function read(){const f=await gh("products.json");return f?{sha:f.sha,list:JSON.parse(dec(f.content)||"[]")}:{list:[]}}
 async function change(fn,msg){const f=await read(),list=fn(f.list);
   await gh("products.json",{method:"PUT",body:JSON.stringify({message:msg,sha:f.sha,content:enc(JSON.stringify(list,null,1))})});items=list;draw()}
-async function shrink(file){const im=await createImageBitmap(file).catch(()=>{throw new Error("ما قدرنا نقرا الصورة. جرّب صورة JPG أو PNG، أو خود سكرين شوت إلها.")}),k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+async function shrink(file){const im=await createImageBitmap(file).catch(()=>{throw new Error("ما گدرنا نگرا الصورة. جرّب صورة JPG أو PNG، أو خذ سكرين شوت إلها.")}),k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",.82).split(",")[1]}
 async function removeImg(path){if(!path)return;try{const f=await gh(path);if(f)await gh(path,{method:"DELETE",body:JSON.stringify({message:"Delete image",sha:f.sha})})}catch(e){}}
@@ -120,7 +120,7 @@ function draw(){
       run(async()=>{await change(l=>l.filter(x=>x.id!==i.id),"Remove product");await removeImg(i.img);if(editing&&editing.id===i.id)reset()},"انحذف الحذاء.")};
     btns.append(ed,del);row.append(t,btns);return row}));
 }
-async function run(job,done){if(busy)return;busy=true;$("err").textContent="";$("status").textContent="عم نحفظ…";
+async function run(job,done){if(busy)return;busy=true;$("err").textContent="";$("status").textContent="قام نحفظ…";
   try{await job();$("status").textContent=done+" بيظهر بالموقع بعد دقيقة أو دقيقتين."}
   catch(e){$("status").textContent="";$("err").textContent=e.message}busy=false}
 async function open_(){$("loginErr").textContent="";
