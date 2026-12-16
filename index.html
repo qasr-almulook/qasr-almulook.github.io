@@ -110,7 +110,7 @@ function render(){
 function setCat(k){cat=k;[...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.dataset.k===k));render()}
 TABS.forEach(([k,n])=>{const t=el("button","",n);t.dataset.k=k;t.onclick=()=>setCat(k);$("tabs").append(t)});
 setWa($("topOrder"),"السلام عليكم قصر الملوك، أريد أسأل عن حذاء.");
-if(HOURS){const op=()=>Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Damascus"}).format(new Date()))>=12,sh=()=>$("hours").textContent="الدوام: "+HOURS+" — "+(op()?"مفتوح هسّة":"مسكّر هسّة");sh();setInterval(sh,60000)}
+if(HOURS){const op=()=>Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Damascus"}).format(new Date()))>=12,sh=()=>$("hours").textContent="الدوام: "+HOURS+" — "+(op()?"فاتح هسه":"مسكّر هسه");sh();setInterval(sh,60000)}
 if(MAP){const a=el("a","","العنوان على خرائط Google");a.href=MAP;a.target="_blank";a.rel="noopener";$("map").append(a)}
 if(PHONE){const a=el("a","ltr","+963 996 241 869");setWa(a,"مرحباً قصر الملوك");$("contact").append("للتواصل: ",a)}
 ["q","sort"].forEach(i=>$(i).addEventListener("input",render));
