@@ -82,7 +82,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
 // عدّل هون: رقم الواتساب مع رمز البلد بدون + (مثال 963XXXXXXXXX)، رابط الخريطة، أوقات الدوام
 const PHONE="963996241869";
 const MAP="https://maps.app.goo.gl/PCzZG2WBwhHhcDog9";
-const HOURS="";
+const HOURS="من 12 الظهر حتى 12 بالليل";
 const TABS=[["","الكل"],["men","رجالي"],["women","نسائي"],["kids","أطفال"],["sport","رياضي"],["sandal","صنادل وشحاطات"]];
 const NAMES=Object.fromEntries(TABS.slice(1));
 const DEFAULT_SIZES={men:"40-45",women:"36-41",kids:"24-35",sport:"36-45",sandal:"36-45"};
@@ -110,7 +110,7 @@ function render(){
 function setCat(k){cat=k;[...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.dataset.k===k));render()}
 TABS.forEach(([k,n])=>{const t=el("button","",n);t.dataset.k=k;t.onclick=()=>setCat(k);$("tabs").append(t)});
 setWa($("topOrder"),"السلام عليكم قصر الملوك، أريد أسأل عن حذاء.");
-if(HOURS)$("hours").textContent="الدوام: "+HOURS;
+if(HOURS){const op=()=>Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Damascus"}).format(new Date()))>=12,sh=()=>$("hours").textContent="الدوام: "+HOURS+" — "+(op()?"مفتوح هسّة":"مسكّر هسّة");sh();setInterval(sh,60000)}
 if(MAP){const a=el("a","","العنوان على خرائط Google");a.href=MAP;a.target="_blank";a.rel="noopener";$("map").append(a)}
 if(PHONE){const a=el("a","ltr","+963 996 241 869");setWa(a,"مرحباً قصر الملوك");$("contact").append("للتواصل: ",a)}
 ["q","sort"].forEach(i=>$(i).addEventListener("input",render));
