@@ -105,11 +105,11 @@ function render(){
     sizes.forEach(n=>{const o=el("option","","المقاس "+n);o.value=n;sel.append(o)});
     const a=el("a","btn primary","اطلب");setWa(a,()=>"طلب جديد من موقع قصر الملوك\nالحذاء: "+i.name+"\nالسعر: "+i.price+" "+(i.cur||"ل.س")+"\nالمقاس: "+sel.value);
     sel.addEventListener("change",()=>a._upd());d.append(sel,a);c.append(pic,d);return c}));
-  if(!list.length)$("grid").append(el("p","empty",state==="loading"?"قام نحمّل الأحذية…":state==="error"?"ما گدرنا نحمّل الأحذية. حدّث الصفحة.":ITEMS.length?"ماكو شي بهالقسم هسّة.":"الأحذية راح تنضاف گريب."));
+  if(!list.length)$("grid").append(el("p","empty",state==="loading"?"قام نحمّل الأحذية…":state==="error"?"ما قدرنا نحمّل الأحذية. حدّث الصفحة.":ITEMS.length?"ما في شي بهالقسم هسّة.":"الأحذية رح تنضاف قريب."));
 }
 function setCat(k){cat=k;[...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.dataset.k===k));render()}
 TABS.forEach(([k,n])=>{const t=el("button","",n);t.dataset.k=k;t.onclick=()=>setCat(k);$("tabs").append(t)});
-setWa($("topOrder"),"هلا بقصر الملوك، أريد أسأل عن حذاء.");
+setWa($("topOrder"),"السلام عليكم قصر الملوك، أريد أسأل عن حذاء.");
 if(HOURS)$("hours").textContent="الدوام: "+HOURS;
 if(MAP){const a=el("a","","العنوان على خرائط Google");a.href=MAP;a.target="_blank";a.rel="noopener";$("map").append(a)}
 if(PHONE){const a=el("a","ltr","+963 996 241 869");setWa(a,"مرحباً قصر الملوك");$("contact").append("للتواصل: ",a)}
